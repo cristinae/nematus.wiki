@@ -4,6 +4,11 @@
 
  * Normalisation, tokenisation, truecasing
 
+### Vocabulary
+
+ * We use the vocabulary of the parallel general corpus + monolingual WP in-domain corpus. That increases the raw multilingual vocabulary from 4.246.369 to 6.315.162 tokens. We then learn BPE on this extended corpus, and apply the model to the parallel corpus. We use 80K vocab + 2K for BPE. That will allow to do the in-domain adaptation with the same vocabulary and continue the training on the general models.
+
+
 ### Sizes for General Corpora
 
     $ wc -lw *
