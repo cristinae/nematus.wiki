@@ -6,7 +6,7 @@
 
 ### Vocabulary
 
- * We use the vocabulary of the parallel general corpus + monolingual WP in-domain corpus. That increases the raw multilingual vocabulary from 4.246.369 to 6.315.162 tokens. We then learn BPE on this extended corpus, and apply the model to the parallel corpus. We use 80K vocab + 2K for BPE. That will allow to do the in-domain adaptation with the same vocabulary and continue the training on the general models.
+We use the vocabulary of the parallel general corpus + monolingual WP in-domain corpus. That increases the raw multilingual vocabulary from 4.246.369 to 6.315.162 tokens. We then learn BPE on this extended corpus, and apply the model to the parallel corpus. We use 80K vocab + 2K for BPE. That will allow to do the in-domain adaptation with the same vocabulary and continue the training on the general models.
 
 
 ### Sizes for General Corpora
@@ -34,3 +34,22 @@
          16.216.868   351.688.228   general.fr-en.tc50.2fr.en
          16.216.868   335.471.360   general.fr-en.tc50.en
          16.216.868   381.274.130   general.fr-en.tc50.fr
+
+#### Validation corpus
+
+    $ wc -lw newstest2012.tc50shuf.L*
+
+         22.034  518.712 newstest2012.tc50shuf.L1
+         22.034  497.030 newstest2012.tc50shuf.L2
+
+    $  wc -wl newstest2012.tc.2*
+
+          3.003   75.991 newstest2012.tc.2de.en
+          3.003   75.606 newstest2012.tc.2en.de
+          3.003   81.890 newstest2012.tc.2en.es
+          3.003   84.800 newstest2012.tc.2en.fr
+          3.003   75.991 newstest2012.tc.2es.en
+          3.003   84.800 newstest2012.tc.2es.fr
+          3.003   75.991 newstest2012.tc.2fr.en
+          3.003   81.890 newstest2012.tc.2fr.es
+         24.024  636.959 total
