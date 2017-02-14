@@ -1,8 +1,36 @@
+## NMT System
+
+Multilingual NMT based on Google's MNMT. Some modifications have been done to Nematus in order to deal with huge corpora and extract the context vectors from the encoder.
+
+* Languages  {De, En, Es, Fr} -- {De, En, Es, Fr}
+
+ * Regular Pairs: De-En, Es-En, Fr-En, Es-Fr (oversampling for De-En)
+ * Zero-shot translation for De-Es, De-Fr
+ * Domain adaptation for all of them
+
+### Configurations
+
+| System | Factor | Embeddings | Hidden units | Minibatch | VocE1   | BPE (+) |
+| ------ | ------ | ---------- | ------------ |   ------  | -----   | ------  |
+| W1     | word   | 512        | 1024         |       80  |  80K    |  2K     |
+| W2     | word   | 512        |  512         |       80  |  80K    |  2K     |
+| W3     | word   | 512        | 2048         |       80  |  80K    |  2K     |
+
+* Learning rate 0.0001
+* Adadelta optimisation
+* No drop-out
+
+
 ## Corpora
 
 ### Pre-processing
 
- * Normalisation, tokenisation, truecasing
+ * Normalisation 
+ * Tokenisation
+ * Truecasing
+ * Include <2target> tag for multilinguality
+ * Keep only sentences shorter than 50 words
+ * Preshuffle
 
 ### Vocabulary
 
